@@ -6,6 +6,7 @@
 package status;
 
 import java.util.Scanner;
+import status.StausUser.UserStatus; // import enum
 
 /** This class takes String input from user 
  * and calls method statusDetail to print the 
@@ -21,6 +22,8 @@ public class Status {
     /**
      * @param args the command line arguments
      */
+    
+    /* old code 
     public static void main(String[] args)
     {
     Scanner in =new Scanner(System.in);
@@ -29,5 +32,38 @@ public class Status {
     StausUser t= new StausUser();
     t.statusDetail(code); 
     }
+    */
     
+    // new code
+    public static void main(String[] args) {
+        System.out.println("Current User Statuses:");
+        // print out all status in enum
+        for (UserStatus s : UserStatus.values()) {
+            System.out.println("Code: " + s.name() + " -> Status: " + s.getDetail());
+        }
+        // keep user input
+        Scanner in =new Scanner(System.in);
+        System.out.println("Enter the user status code (zero,one,two,three, four): "); // added four
+        String code = in.next().toUpperCase(); // formats string to proper format
+        
+        UserStatus selectedStatus = null; // stores result from input
+        
+        for (UserStatus s : UserStatus.values()) {
+            if (s.name().equals(code)) {
+                selectedStatus = s;
+                break;
+            }
+        }
+        
+        if (selectedStatus != null) {
+            StausUser user = new StausUser();
+            user.statusDetail(selectedStatus);
+        } 
+        else {
+            System.out.println("NOT VALID CODE");
+        }
+        
+        
+        in.close();
+    }
 }
